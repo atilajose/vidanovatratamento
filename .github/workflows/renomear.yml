@@ -1,0 +1,17 @@
+name: Renomear site
+on: push
+permissions:
+  contents: write
+jobs:
+  renomear:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git mv -f site-grupo-araujo-tratamentos.html index.html
+          rm .github/workflows/renomear.yml
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git commit -m "Substituir index.html: apenas WhatsApp"
+          git push
